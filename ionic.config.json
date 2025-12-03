@@ -1,0 +1,8 @@
+{
+  "name": "cabanasonline",
+  "integrations": {
+    "cordova": {},
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

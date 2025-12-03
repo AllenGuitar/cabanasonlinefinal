@@ -1,0 +1,154 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="custom-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/listado" color="light" text="Volver"></ion-back-button>
+  
+      <ion-button (click)="irUsuarios()">
+        <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="detalle-content">
+  <div class="image-header">
+    <ion-img [src]="cabana.imagen" [alt]="cabana.nombre"></ion-img>
+    <div class="image-overlay">
+      <ion-button fill="clear" class="favorite-btn">
+        <ion-icon name="heart-outline"></ion-icon>
+      </ion-button>
+      <ion-button fill="clear" class="share-btn">
+        <ion-icon name="share-social-outline"></ion-icon>
+      </ion-button>
+    </div>
+  </div>
+
+  <div class="content-wrapper">
+    <div class="header-section">
+      <div class="title-wrapper">
+        <h1 class="cabana-name">{{ cabana.nombre }}</h1>
+        <div class="rating-section">
+          <ion-icon name="star" class="star-icon"></ion-icon>
+          <span class="rating-text">4.8</span>
+          <span class="reviews-text">(24 reseñas)</span>
+        </div>
+      </div>
+      <div class="price-section">
+        <span class="price-amount">${{ cabana.precio | number }}</span>
+        <span class="price-label">/ noche</span>
+      </div>
+    </div>
+
+    <div class="location-section">
+      <ion-icon name="location"></ion-icon>
+      <span>Valle de Cocora, Quindío</span>
+    </div>
+
+    <div class="info-pills">
+      <div class="pill">
+        <ion-icon name="people-outline"></ion-icon>
+        <span>4-6 personas</span>
+      </div>
+      <div class="pill">
+        <ion-icon name="bed-outline"></ion-icon>
+        <span>3 habitaciones</span>
+      </div>
+      <div class="pill">
+        <ion-icon name="water-outline"></ion-icon>
+        <span>2 baños</span>
+      </div>
+    </div>
+
+    <ion-card class="description-card">
+      <ion-card-header>
+        <h3 class="section-title">
+          <ion-icon name="information-circle-outline"></ion-icon>
+          Descripción
+        </h3>
+      </ion-card-header>
+      <ion-card-content>
+        <p class="description-text">{{ cabana.descripcion }}</p>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="services-card">
+      <ion-card-header>
+        <h3 class="section-title">
+          <ion-icon name="checkmark-circle-outline"></ion-icon>
+          Servicios Incluidos
+        </h3>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="services-grid">
+          <div class="service-item" *ngFor="let s of cabana.servicios">
+            <div class="service-icon">
+              <ion-icon [name]="s"></ion-icon>
+            </div>
+            <span>{{ getServiceLabel(s) }}</span>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="booking-card">
+      <ion-card-header>
+        <h3 class="section-title">
+          <ion-icon name="calendar-outline"></ion-icon>
+          Reserva tu estadía
+        </h3>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="nights-selector">
+          <ion-item lines="none" class="custom-item">
+            <ion-icon name="moon-outline" slot="start" class="item-icon"></ion-icon>
+            <ion-label position="floating">Número de noches</ion-label>
+            <ion-input 
+              type="number" 
+              [(ngModel)]="noches" 
+              (ionChange)="calcular()"
+              min="1"
+              class="custom-input">
+            </ion-input>
+          </ion-item>
+        </div>
+
+        <div class="total-section">
+          <div class="total-breakdown">
+            <div class="breakdown-row">
+              <span>${{ cabana.precio | number }} x {{ noches }} noche<span *ngIf="noches > 1">s</span></span>
+              <span>${{ cabana.precio * noches | number }}</span>
+            </div>
+            <div class="breakdown-row">
+              <span>Tarifa de servicio</span>
+              <span>$5,000</span>
+            </div>
+            <div class="breakdown-divider"></div>
+            <div class="breakdown-row total">
+              <span>Total</span>
+              <span>${{ total + 5000 | number }}</span>
+            </div>
+          </div>
+        </div>
+
+        <ion-button expand="block" class="reserve-button" (click)="reservar()">
+          <ion-icon slot="start" name="checkmark-circle"></ion-icon>
+          Reservar Ahora
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+
+    <div class="host-section">
+      <ion-avatar class="host-avatar">
+        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=100&q=80" alt="Anfitrión">
+      </ion-avatar>
+      <div class="host-info">
+        <h4>Anfitrión: Carlos Martínez</h4>
+        <p>Miembro desde 2020 · Superhost</p>
+      </div>
+      <ion-button fill="outline" size="small" class="contact-btn">
+        <ion-icon slot="start" name="chatbubble-outline"></ion-icon>
+        Contactar
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

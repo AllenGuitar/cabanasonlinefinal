@@ -1,0 +1,98 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="custom-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" color="light"></ion-back-button>
+    </ion-buttons>
+    <ion-buttons slot="end">
+      <ion-button (click)="irUsuarios()">
+        <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="listado-content" [scrollY]="true">
+  <div class="search-section">
+    <div class="search-wrapper">
+      <ion-searchbar 
+        placeholder="Buscar cabañas..." 
+        class="custom-searchbar"
+        animated>
+      </ion-searchbar>
+    </div>
+    
+    <div class="filter-chips">
+      <ion-chip class="filter-chip active">
+        <ion-icon name="apps-outline"></ion-icon>
+        <ion-label>Todas</ion-label>
+      </ion-chip>
+      <ion-chip class="filter-chip">
+        <ion-icon name="star"></ion-icon>
+        <ion-label>Destacadas</ion-label>
+      </ion-chip>
+      <ion-chip class="filter-chip">
+        <ion-icon name="pricetag-outline"></ion-icon>
+        <ion-label>Ofertas</ion-label>
+      </ion-chip>
+    </div>
+  </div>
+
+  <div class="content-wrapper">
+    <div class="results-header">
+      <h2>{{ cabanas.length }} cabañas encontradas</h2>
+      <ion-button fill="clear" size="small" class="sort-button">
+        <ion-icon slot="start" name="swap-vertical"></ion-icon>
+        Ordenar
+      </ion-button>
+    </div>
+
+    <ion-grid class="cabanas-grid">
+      <ion-row>
+        <ion-col size="12" size-md="6" size-lg="4" *ngFor="let c of cabanas">
+          <ion-card class="cabana-card" (click)="verDetalle(c.id)">
+            <div class="card-image-wrapper">
+              <ion-img [src]="c.imagen" [alt]="c.nombre"></ion-img>
+              <div class="image-overlay">
+                <ion-badge class="price-badge">${{ c.precio }}/noche</ion-badge>
+                <ion-button fill="clear" class="favorite-btn">
+                  <ion-icon name="heart-outline"></ion-icon>
+                </ion-button>
+              </div>
+            </div>
+            
+            <ion-card-header>
+              <ion-card-title class="cabana-title">{{ c.nombre }}</ion-card-title>
+              <div class="rating-section">
+                <ion-icon name="star" class="star-icon"></ion-icon>
+                <span class="rating-text">4.8</span>
+                <span class="reviews-text">(24 reseñas)</span>
+              </div>
+            </ion-card-header>
+
+            <ion-card-content>
+              <p class="cabana-description">{{ c.descripcion }}</p>
+              
+              <div class="services-wrapper">
+                <div class="service-item" *ngFor="let s of c.servicios">
+                  <ion-icon [name]="s"></ion-icon>
+                  <span>{{ getServiceLabel(s) }}</span>
+                </div>
+              </div>
+              
+              <div class="card-footer">
+                <div class="capacity">
+                  <ion-icon name="people-outline"></ion-icon>
+                  <span>4-6 personas</span>
+                </div>
+                <ion-button size="small" class="details-btn">
+                  Ver más
+                  <ion-icon slot="end" name="arrow-forward"></ion-icon>
+                </ion-button>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+</ion-content>
